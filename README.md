@@ -1,6 +1,6 @@
 # All News by Emir
 
-A personal world + AI news page with instant email alerts for AI security incidents. It runs entirely on
+A personal world + AI news page that flags AI security incidents. It runs entirely on
 GitHub: a scheduled GitHub Actions workflow fetches ~130 RSS feeds every 15 minutes and publishes the page to
 GitHub Pages. No server, no database.
 
@@ -16,7 +16,8 @@ GitHub Pages. No server, no database.
   community (Simon Willison, Hacker News 150+ points) and security outlets (AI stories only).
 - **Alerts**: a story is *concerning* when it mentions AI **and** an incident word (breach, hacked,
   malware, supply chain, leak, 0-day, rogue agent...) or three different risk words. New concerning
-  stories from the last 48 h are emailed, one email per run.
+  stories are marked on the page (the alert emails via Azure Communication Services were switched off on
+  2026-12-03 when the Azure resources were deleted; `send_email` stays in the code and skips without secrets).
 - Search, source filter, read marks and "new since last visit" (kept in your browser only), dark mode,
   works on a phone.
 
@@ -35,8 +36,8 @@ leaves the cache.
 
 ## Run it yourself
 1. Fork, then **Settings → Pages → Source: GitHub Actions**.
-2. Optional secrets (**Settings → Secrets and variables → Actions**): `ACS_CONNECTION_STRING`, `ACS_SENDER`, `ALERT_TO` for alert emails (Azure Communication Services
-   Email, pay per email). Without them the page still works, just without emails.
+2. Optional secrets (**Settings → Secrets and variables → Actions**): `ACS_CONNECTION_STRING`, `ACS_SENDER`, `ALERT_TO` for alert emails
+   (Azure Communication Services Email). The live page runs without them; a failed email never stops a run.
 3. **Actions → news → Run workflow** once; after that it runs on its own.
 
 Local run: `pip install -r requirements.txt`, then `python run.py --no-email` and

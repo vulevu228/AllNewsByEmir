@@ -62,7 +62,7 @@ WORLD_FEEDS = [
     ("Africanews", ["world"], "https://www.africanews.com/feed/rss", "af"),
     ("Premium Times", ["world"], "https://www.premiumtimesng.com/feed", "af"),
     ("Daily Maverick", ["world"], "https://www.dailymaverick.co.za/dmrss/", "af"),
-    ("The East African", ["world"], "https://www.theeastafrican.co.ke/rss.xml", "af"),
+    ("The East African", ["world"], "https://www.businessdailyafrica.com/tea/rss.xml", "af"),
     ("Libya Review", ["world"], "https://libyareview.com/feed/", "af"),
     ("Libya Herald", ["world"], "https://www.libyaherald.com/feed/", "af"),
     # Middle East

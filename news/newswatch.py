@@ -140,14 +140,18 @@ def send_email(subject, text_body, html_body=None):
     content = {"subject": subject, "plainText": text_body}
     if html_body:
         content["html"] = html_body
-    poller = EmailClient.from_connection_string(conn).begin_send({
-        "senderAddress": sender,
-        "recipients": {"to": [{"address": addr.strip()} for addr in to.split(",")]},
-        "content": content,
-    })
-    result = poller.result()
-    if result.get("status") != "Succeeded":
-        raise RuntimeError(f"email not sent: {result}")
+    try:
+        poller = EmailClient.from_connection_string(conn).begin_send({
+            "senderAddress": sender,
+            "recipients": {"to": [{"address": addr.strip()} for addr in to.split(",")]},
+            "content": content,
+        })
+        result = poller.result()
+        if result.get("status") != "Succeeded":
+            raise RuntimeError(f"email not sent: {result}")
+    except Exception as e:  # a broken email service must never stop the news update
+        logging.warning("Email failed - skipping: %s (%s)", subject, e)
+        return False
     return True
 
 
